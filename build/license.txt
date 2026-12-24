@@ -2,7 +2,7 @@
 
 Yayımcı: tarusatolye
 Ürün: tarus sıkıştırma yöneticisi (Archive Manager)
-Sürüm: 0.0.8
+Sürüm: 0.0.9
 Telif Hakkı: (c) 2026 tarusatolye.
 
 1. KAPSAM VE KABUL

@@ -193,3 +193,16 @@ test('tek başlık satırı: macOS\'ta yerel çubuk gizli, kabuk başlığı sü
   const css = fs.readFileSync(path.join(kok, 'src', 'app.css'), 'utf8');
   assert.match(css, /\.tarus-kabuk-baslik\s*{[^}]*-webkit-app-region:\s*drag/);
 });
+
+test('macOS yerelleştirilmiş adı ürün adıyla aynıdır', () => {
+  const kok = path.join(__dirname, '..');
+  const { productName, mac } = require('../package.json').build;
+  assert.equal(mac.extendInfo.CFBundleDisplayName, productName);
+  for (const dil of ['tr', 'en']) {
+    const s = fs.readFileSync(path.join(kok, 'resources', 'mac', `${dil}.lproj`, 'InfoPlist.strings'), 'utf8');
+    for (const alan of ['CFBundleDisplayName', 'CFBundleName']) {
+      const deger = s.match(new RegExp(`"?${alan}"?\\s*=\\s*"([^"]*)"`))?.[1];
+      assert.equal(deger, productName, `${dil}.lproj ${alan}`);
+    }
+  }
+});

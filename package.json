@@ -1,7 +1,7 @@
 {
   "name": "sikistirma-yoneticisi",
   "private": true,
-  "version": "0.0.8",
+  "version": "0.0.9",
   "description": "tRar — Windows ve macOS için açık kaynak kodlu arşiv yöneticisi",
   "author": "tarusatolye <yazilim@tarus.tr>",
   "copyright": "Copyright © 2026 tarusatolye",
@@ -173,7 +173,7 @@
         }
       ],
       "extendInfo": {
-        "CFBundleDisplayName": "Sikistirma Yoneticisi",
+        "CFBundleDisplayName": "tRar",
         "LSHasLocalizedDisplayName": true,
         "CFBundleDocumentTypes": [
           {
@@ -404,7 +404,7 @@
       }
     },
     "dmg": {
-      "title": "Sikistirma Yoneticisi",
+      "title": "tRar",
       "contents": [
         {
           "x": 130,

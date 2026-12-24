@@ -42,8 +42,8 @@
 
 | Sistem | Dosya |
 |---|---|
-| macOS | `Sikistirma-Yoneticisi-<sürüm>-mac.dmg`: açın, uygulamayı *Uygulamalar* klasörüne sürükleyin |
-| Windows | `Sikistirma-Yoneticisi-Setup-<sürüm>.exe` kurulum ya da `…-portable.exe` kurulumsuz |
+| macOS | `tRar-<sürüm>-mac.dmg`: açın, uygulamayı *Uygulamalar* klasörüne sürükleyin |
+| Windows | `tRar-Setup-<sürüm>.exe` kurulum ya da `…-portable.exe` kurulumsuz |
 
 **RAR oluşturmak için:** RAR açmak için ek bir şey gerekmez. RAR arşivi oluşturmak ya da değiştirmek için RARLAB'ın aracı gerekir; lisansı gereği uygulamayla gelmez. Windows'ta WinRAR'ı kurun (`Rar.exe` kendiliğinden bulunur), macOS'ta [rarlab.com](https://www.rarlab.com/download.htm)'dan "RAR for macOS"u indirip uygulama sorduğunda gösterin.
 
