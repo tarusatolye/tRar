@@ -820,7 +820,7 @@
   .tarus-skeleton::after { content:''; position:absolute; inset:0; transform:translateX(-100%); background:linear-gradient(90deg, transparent, var(--ovl-3), transparent); animation:tarusSkeletonShimmer 1.4s ease-in-out infinite; }
   .tarus-skeleton-text { height:14px; width:70%; border-radius:var(--r-sm, 8px); }
   .tarus-skeleton-button { height:36px; width:112px; border-radius:var(--r-sm, 8px); }
-  .tarus-skeleton-card { min-height:96px; border-radius:var(--r-xl, 14px); background:var(--card); }
+  .tarus-skeleton-card { min-height:96px; border-radius:var(--r-xl, 14px); background:var(--ovl-2); }
   .tarus-skeleton-avatar { width:40px; height:40px; border-radius:999px; }
   @keyframes tarusSkeletonShimmer { to { transform:translateX(100%); } }
   @media (prefers-reduced-motion: reduce) { .tarus-skeleton::after { animation:none; } }
@@ -1216,3 +1216,10 @@
 @keyframes modalBoxIn   { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes modalBoxOut  { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(0.98); } }
 
+
+/* Dialogda çok satırlı metin alanı da tek satırlı girdi gibi 14/20 yazılır (ölçüm 2026-12-15: girdi 14 px, textarea 13 px idi). */
+.tarus-dialog-body textarea.tarus-input,
+.tarus-dialog .tarus-dialog-form textarea.tarus-input {
+  font-size: 14px !important;
+  line-height: 20px !important;
+}

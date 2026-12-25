@@ -87,3 +87,10 @@
 .sy-durum { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--sp-4); min-width: 0; }
 .sy-durum-sol { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; overflow: hidden; white-space: nowrap; }
 .sy-durum-sag { display: flex; align-items: center; gap: var(--sp-4); flex-shrink: 0; }
+
+/* Belirsiz ilerleme ve veri gelene dek yer tutucu (kabukta masaüstü iskeleti yok; süre token'dan). */
+@keyframes sy-nabiz { from { opacity: 0.4; } to { opacity: 1; } }
+.tarus-ayar-ilerleme > span.sy-belirsiz { width: 33%; animation: sy-nabiz var(--t-slow) infinite alternate; }
+.sy-iskelet { display: inline-block; background: var(--ovl-3); border-radius: var(--r-xs); animation: sy-nabiz var(--t-slow) infinite alternate; }
+.sy-iskelet-metin { height: var(--sp-3); width: calc(var(--sp-8) * 3); }
+@media (prefers-reduced-motion: reduce) { .tarus-ayar-ilerleme > span.sy-belirsiz, .sy-iskelet { animation: none; } }
