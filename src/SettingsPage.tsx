@@ -52,7 +52,7 @@ export function SettingsPage({ sayfa = "ayarlar" }: { sayfa?: "ayarlar" | "hakki
   const dil: Lang = s.language;
   const t = translations[dil].settings;
   const c = translations[dil].compress;
-  const simge = <img className="sy-ayar-simge" src={AYAR_LOGO} alt="" />;
+  const simge = <img className="sy-ayar-simge" src={AYAR_LOGO} alt="" width={64} height={64} />;
   const ac = (url: string) => invoke("open_external", { url });
   const surum = __APP_VERSION__;
 

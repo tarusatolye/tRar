@@ -42,7 +42,7 @@ export const ProgressModal: React.FC<{ t: T; state: ProgressState; onCancel: () 
         </div>
         <div>
           <div className="tarus-ayar-ilerleme" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct ?? undefined}>
-            <span className={pct === null ? "w-1/3 animate-pulse" : ""} style={pct === null ? undefined : { width: `${Math.min(100, pct)}%` }} />
+            <span className={pct === null ? "sy-belirsiz" : ""} style={pct === null ? undefined : { width: `${Math.min(100, pct)}%` }} />
           </div>
           <div className="flex items-center justify-between mt-1.5 font-mono text-fs-xs text-muted2">
             <span className="text-accent-lt font-medium">{pct === null ? "" : `${pct}%`}</span>

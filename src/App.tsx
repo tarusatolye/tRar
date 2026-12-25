@@ -23,6 +23,7 @@ import { dragOutSync, invoke, listen, pathForFile, rendererReady } from "./bridg
 import { translations, fmt } from "./i18n";
 import { temaIzle } from "./tema";
 import { AppSettings, ArchiveInfo, CompressOptions, FORMAT_CAPS, JobResult, ListResult, RarStatus } from "./types";
+import { trIcerir } from "./utils/turkce";
 import { buildTree, parentPath, TreeNode } from "./tree";
 import { formatSize, baseName } from "./format";
 import { Sidebar } from "./components/Sidebar";
@@ -261,10 +262,10 @@ export const App: React.FC = () => {
 
   const rows: TreeNode[] = useMemo(() => {
     if (!tree) return [];
-    const q = search.trim().toLocaleLowerCase(lang);
-    if (q) return [...tree.byPath.values()].filter((n) => n.path && n.name.toLocaleLowerCase(lang).includes(q));
+    const q = search.trim();
+    if (q) return [...tree.byPath.values()].filter((n) => n.path && trIcerir(n.name, q));
     return tree.byPath.get(currentDir)?.children || [];
-  }, [tree, currentDir, search, lang]);
+  }, [tree, currentDir, search]);
 
   const nodesFor = (paths: string[]) => paths.map((p) => tree?.byPath.get(p.replace(/^(\.\/)+/, ""))).filter(Boolean) as TreeNode[];
 
@@ -723,6 +724,7 @@ export const App: React.FC = () => {
       <div className="sy-durum-sol">
         <span aria-hidden="true" className={env.sevenZipFound ? "text-success" : "text-warning"}>●</span>
         <span>{env.sevenZipFound ? t.statusBar.engineReady : t.statusBar.engineMissing}</span>
+        {!archive && progress && <span className="tarus-skeleton tarus-skeleton-text sy-iskelet-genislik" aria-hidden="true" />}
         {archive && (
           <span className="truncate">
             · {archive.info.type}
@@ -731,6 +733,12 @@ export const App: React.FC = () => {
           </span>
         )}
       </div>
+      {!archive && progress && (
+        <div className="sy-durum-sag" aria-hidden="true">
+          <span className="tarus-skeleton tarus-skeleton-text sy-iskelet-genislik" />
+          <span className="tarus-skeleton tarus-skeleton-text sy-iskelet-genislik" />
+        </div>
+      )}
       {archive && (
         <div className="sy-durum-sag font-mono">
           {selected.length > 0 && <span className="text-accent-lt">{fmt(t.statusBar.selected, { count: selected.length })}</span>}
@@ -767,7 +775,7 @@ export const App: React.FC = () => {
         surum={__APP_VERSION__}
         className={`sy-kabuk ${/Mac/.test(navigator.platform) ? "sy-mac" : ""}`}
         uygulama={t.appTitle}
-        simge={<img src="./favicon.svg" alt="" />}
+        simge={<img src="./favicon.svg" alt="" width={24} height={24} />}
         arac={arac}
         yan={
           <div className="sy-yan">
