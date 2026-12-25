@@ -724,7 +724,7 @@ export const App: React.FC = () => {
       <div className="sy-durum-sol">
         <span aria-hidden="true" className={env.sevenZipFound ? "text-success" : "text-warning"}>●</span>
         <span>{env.sevenZipFound ? t.statusBar.engineReady : t.statusBar.engineMissing}</span>
-        {!archive && progress && <span className="sy-iskelet sy-iskelet-metin" aria-hidden="true" />}
+        {!archive && progress && <span className="tarus-skeleton tarus-skeleton-text sy-iskelet-genislik" aria-hidden="true" />}
         {archive && (
           <span className="truncate">
             · {archive.info.type}
@@ -735,8 +735,8 @@ export const App: React.FC = () => {
       </div>
       {!archive && progress && (
         <div className="sy-durum-sag" aria-hidden="true">
-          <span className="sy-iskelet sy-iskelet-metin" />
-          <span className="sy-iskelet sy-iskelet-metin" />
+          <span className="tarus-skeleton tarus-skeleton-text sy-iskelet-genislik" />
+          <span className="tarus-skeleton tarus-skeleton-text sy-iskelet-genislik" />
         </div>
       )}
       {archive && (
