@@ -165,9 +165,9 @@ test('yazı: yalnız --fs-* token köprüsü; sabit px / text-xs|sm / text-[Npx]
   assert.match(tw, /"fs-sm":\s*"var\(--fs-sm\)"/);
 });
 
-test('ana pencere tek boyut 780×600, en az 680×480, ortada', () => {
+test('ana pencere tek boyut 1100×720, en az 860×520, ortada', () => {
   const m = fs.readFileSync(path.join(kok, 'electron', 'main.cjs'), 'utf8');
-  assert.match(m, /width:\s*780,\s*height:\s*600,\s*minWidth:\s*680,\s*minHeight:\s*480,\s*center:\s*true/);
+  assert.match(m, /width:\s*1100,\s*height:\s*720,\s*minWidth:\s*860,\s*minHeight:\s*520,\s*center:\s*true/);
 });
 
 test('tema: kit dışı dosyalarda sabit renk yok (yalnız tema token\'ları)', () => {
