@@ -479,10 +479,10 @@ function createWindow() {
   buildMenu();
 
   mainWindow = new BrowserWindow({
-    width: 780,
-    height: 600,
-    minWidth: 680,
-    minHeight: 480,
+    width: 1100,
+    height: 720,
+    minWidth: 860,
+    minHeight: 520,
     center: true,
     // Başlık satırı tek: macOS'ta yerel çubuk gizlenir, kabuğun başlığı sürükleme alanı olur; diğerlerinde yerel çubuk kalır.
     ...(process.platform === 'darwin' ? { titleBarStyle: 'hiddenInset', trafficLightPosition: { x: 14, y: 12 } } : {}),
